@@ -1,0 +1,25 @@
+parity 0 blocks 6872 weighted 51480 denseBytes 88665292800
+parity 1 blocks 6758 weighted 51480 denseBytes 87194419200
+edge checks 4050 seconds 0.105138
+start 26 previous 6214697840 older 2628702483
+progress 26 blocks 1000 bytes 1134516832 sec 3.66893
+progress 26 blocks 2000 bytes 2260279272 sec 7.20805
+progress 26 blocks 3000 bytes 3385176100 sec 10.8752
+progress 26 blocks 4000 bytes 4506246076 sec 14.4705
+progress 26 blocks 5000 bytes 5658599624 sec 18.0731
+progress 26 blocks 6000 bytes 6844113652 sec 21.7247
+depth 26 layer 12045110914 cumulative 14673813397 missing 5216023658603 storedBytes 7833174192 sec 24.8431 elapsed 25.0096
+progress 27 blocks 1000 bytes 2681584112 sec 5.50907
+progress 27 blocks 2000 bytes 5350631388 sec 11.2349
+progress 27 blocks 3000 bytes 8051650972 sec 17.0515
+progress 27 blocks 4000 bytes 10693300496 sec 22.6773
+progress 27 blocks 5000 bytes 13346492616 sec 28.292
+progress 27 blocks 6000 bytes 16082259320 sec 34.0788
+depth 27 layer 28366603900 cumulative 34581301740 missing 5196116170260 storedBytes 18159631248 sec 38.4316 elapsed 63.4413
+progress 28 blocks 1000 bytes 6351806628 sec 10.4603
+progress 28 blocks 2000 bytes 12663915956 sec 20.3697
+progress 28 blocks 3000 bytes 18944020476 sec 30.709
+progress 28 blocks 4000 bytes 25114494116 sec 40.1054
+progress 28 blocks 5000 bytes 31411272004 sec 49.7919
+progress 28 blocks 6000 bytes 37846350496 sec 59.332
+depth 28 layer 66546847650 cumulative 81220661047 missing 5149476810953 storedBytes 43382531832 sec 68.0499 elapsed 131.491

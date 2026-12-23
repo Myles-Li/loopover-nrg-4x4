@@ -1,0 +1,4 @@
+parity 0 blocks 6872 weighted 51480 denseBytes 88665292800
+parity 1 blocks 6758 weighted 51480 denseBytes 87194419200
+orbit and sign tests passed 13630 representatives
+PASS edges 54520 factor checks 2473027200 seconds 11.3472

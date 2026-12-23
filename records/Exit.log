@@ -1,0 +1,1 @@
+'NRG.upper_of_exit' depends on axioms: [propext, Classical.choice, Quot.sound]

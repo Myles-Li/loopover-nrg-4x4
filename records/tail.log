@@ -1,0 +1,7 @@
+expanded 36 2862546
+expanded 37 40
+absolute four-neighbour check passed 37
+expanded 38 0
+absolute four-neighbour check passed 38
+example among farthest True
+farthest 40 representatives 9 orbit sizes [(4, 8), (8, 1)]

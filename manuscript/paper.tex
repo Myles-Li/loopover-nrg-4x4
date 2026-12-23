@@ -1,0 +1,397 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% AI4Math preprint template 2.0 and the unmodified JMLR preprint style.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\hypersetup{pdftitle={God's Number for 4 x 4 Loopover NRG},pdfauthor={}}
+\ShortHeadings{God's Number for Loopover NRG}{}
+\firstpageno{1}
+\newcommand{\home}{\mathsf{I}}
+\newcommand{\red}{\mathcal{R}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\post}[2]{\href{https://www.speedsolving.com/threads/loopover-nrg-gods-number-upper-and-lower-bounds.84819/post-#1}{post \##2}}
+\begin{document}
+\title{God's Number for $4\times4$ Loopover NRG}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\raggedbottom
+
+\begin{abstract}
+How many unit shifts suffice to solve every reachable board if the player
+must keep hold of one tile? For $4\times4$ Loopover NRG we obtain the exact
+answer $39$ by exhaustive computation. Precisely $40$ of the
+$10\,461\,394\,944\,000$ reachable boards attain it. A partition of the
+fifteen free labels into sets of seven and eight lets us apply each move
+with two small permutation tables. A separate search on ordinary boards
+certifies a distance of 39 without any use of this partition. The absolute
+location of the gripped tile matters throughout. Lean verifies the lower bound and a final two-step test. The earlier
+coverage computation is external.
+\end{abstract}
+\begin{keywords}
+permutation puzzles, graph distance, symmetry reduction, exhaustive search
+\end{keywords}
+
+\section{A restriction on the player}
+
+Label the squares of a $4\times4$ torus in reading order from A to P.
+A player holding A may shift its row right or left, or its column down or up,
+by one square. A stays in the player's hand as the grip moves. Thus after
+$R$ from the target, the player can move column two. The following $D$
+changes all four entries of that column.
+\[
+\begin{array}{cccc}
+A&B&C&D\\E&F&G&H\\I&J&K&L\\M&N&O&P
+\end{array}
+\ \xrightarrow{R}\
+\begin{array}{cccc}
+D&A&B&C\\E&F&G&H\\I&J&K&L\\M&N&O&P
+\end{array}
+\ \xrightarrow{D}\
+\begin{array}{cccc}
+D&N&B&C\\E&A&G&H\\I&F&K&L\\M&J&O&P
+\end{array}
+\]
+The goal $\home$ is the leftmost board, with every tile in its original
+square. Each letter in a move string costs one. In particular, a shift
+by two squares costs two. We write $\delta(b)$ for the fewest moves from
+$b$ to $\home$ and take the maximum over boards reachable from $\home$.
+
+For ordinary Loopover the player can choose any row or column.
+\citet{ordinary} reported a maximum of 18 in the same unit metric.
+For the no-regrip variant, \citet{lower} exhibited a 38-move board and
+reported exact counts through distance 28. A sequence of 100 million
+correlated solves reported in that discussion reached 38 but went no
+higher. \citet{upper} obtained an upper bound of 57 by first putting
+tiles into their correct rows and using distances within selected classes.
+
+\begin{theorem}[Computer-assisted]\label{thm:main}
+For the fixed target and grip above, God's number is $39$.
+Exactly $40$ boards have this distance.
+\end{theorem}
+
+The computation has two independently executable parts. One search rules
+out short solutions for a particular board. A larger search covers an
+explicit superset of the reachable boards. The latter also shows that
+every board in this superset is reachable.
+
+\section{A board that takes 39 moves}\label{sec:lower}
+
+Consider the board $w$ below. The string on its right solves it when read
+from left to right. Spaces separate groups of moves for readability.
+\[
+ w=\begin{array}{cccc}
+ L&K&J&I\\H&M&F&O\\B&A&C&D\\P&E&N&G
+ \end{array}
+ \qquad
+ \begin{array}{l}
+ \texttt{RRDRRURRDD LURULULDRD}\\
+ \texttt{LDLLULURDL LUULDLURU}
+ \end{array}
+\]
+Let $B_s(r)$ be the set of boards reachable from $s$ in at most $r$ moves.
+If $\delta(w)\leq 38$, a walk from $\home$ to $w$ can be cut into two
+pieces of length at most 19. Since each move is reversible, the cut lies
+in $B_{\home}(19)\cap B_w(19)$. Conversely a common board gives such a walk.
+
+The standalone program \texttt{direct.cpp} starts with each root in turn
+and expands all four moves at every newly reached board through depth 18.
+It stores each full board as sixteen four-bit labels. Collisions in its
+hash table are resolved by comparing complete boards. Both balls contain
+$49\,821\,823$ distinct boards, and their intersection is empty.
+The displayed solution therefore has minimum length.
+
+As a positive check, 186 edges join the two depth-19 spheres. In each
+search the root has weight one and a newly reached board receives the sum
+of the weights of its neighbours one level closer to the root. Induction
+counts shortest move strings. Summing the products of endpoint weights
+over those 186 edges gives $18\,072$ shortest strings for $w$. Each string
+has a unique middle edge. The count distinguishes $RR$ from $LL$.
+
+A second program, \texttt{meet39.cpp}, considers even lengths through 18
+from $\home$ and odd lengths through 19 from $w$. The grip alternates
+square colour, so every solution has odd length. A solution of length at
+most 37 can be split after 18 moves, or at its start if it is shorter.
+Within a run on one axis the same line moves throughout. Its net shift
+modulo four has a shortest spelling of length at most two, with $RR$ or
+$DD$ sufficient for a half-turn. Reducing runs this way preserves length
+parity. Enumerating these reduced strings, sorting and removing duplicate
+boards leaves disjoint sets of sizes $14\,747\,807$ and $35\,074\,016$.
+This check uses no hash table.
+
+\section{An exact enumeration in blocks}
+
+\subsection{What must be retained}
+
+Identify both squares and labels with $V=(\mathbb Z/4\mathbb Z)^2$ by
+reading order, starting at zero. A board $b$ maps squares to labels.
+Let $a$ be the square occupied by A and set $p(i)=b(a+i)$. Then $p(0)=0$,
+and $(a,p)$ determines $b$ by subtraction. For a unit direction $e$,
+let $\ell_e$ be the line through zero parallel to $e$. The new pair is
+\[
+  a'=a+e,\qquad
+  p'(i)=\begin{cases}
+    p(i) & i\in\ell_e,\\
+    p(i+e) & i\notin\ell_e .
+  \end{cases}
+\]
+Indeed the gripped line travels with A. The other lines stay still in
+absolute coordinates. This distinction makes the action on the remaining
+fifteen positions independent of their contents.
+
+Put $\chi(a)=(a_1+a_2)\bmod 2$. Each step changes the square colour
+and acts on the fifteen positions by three disjoint four-cycles.
+Thus $\operatorname{sgn}(p)=(-1)^{\chi(a)}$ on every reachable board.
+Let $X$ consist of all pairs satisfying this condition, and $X_0,X_1$
+denote the two colours. Each set has size
+\[
+ M=8\cdot15!/2=5\,230\,697\,472\,000 .
+\]
+The set $X$ is closed under every move. No assumption about the order of
+the generated group is required.
+
+\subsection{Choosing the blocks}
+
+The eight signed permutations of the two coordinates form a group $G$.
+An element $g$ acts by $(a,p)\mapsto(ga,gpg^{-1})$. It fixes the target,
+takes direction $e$ to $ge$ and preserves $\chi$. We choose seven red
+labels, namely the six nonzero points on the axes and $(2,2)$.
+The other eight nonzero labels are blue. The red set $\red$ is invariant
+under $G$. The block key is
+\[
+   K=(a,p^{-1}(\red)).
+\]
+A direction takes every board in a given block into a single block.
+This follows by applying the displayed update to the seven occupied
+positions. There are $8\binom{15}{7}=51\,480$ keys per colour.
+
+Encode a key as $2^{16}\operatorname{idx}(a)+
+\sum_{i\in p^{-1}(\red)} 2^{\operatorname{idx}(i)}$, where
+$\operatorname{idx}(y,x)=4y+x$. In each orbit choose the least key.
+Enumerating the keys gives 6,872 even and 6,758 odd representatives.
+In each representative block we keep \emph{every} admissible ordering of
+both colours. In particular a symmetry fixing the key may still permute
+its boards. For any invariant set, the count in a representative block
+is multiplied by the number of \emph{distinct keys} in that orbit.
+Indeed any two blocks in the orbit are in bijection under an isometry.
+This handles all stabilizers without dividing a board count by eight.
+
+\subsection{Ordering the labels inside a block}
+
+Read the blue and red positions separately in increasing order. Record
+the two permutations of the corresponding sorted label lists as $u$ and
+$v$. The sign of $p$ is the product of the signs of $u,v$ and a fixed
+factor from grouping the positions and labels by colour. Thus $K$ and
+$u$ fix the sign of $v$. Consecutive lexicographic ranks $2j,2j+1$
+differ just by a swap of the final two symbols. Exactly one has the
+required sign. We store the pair
+\[
+  (r,c)=\bigl(\operatorname{rank}(u),
+              \lfloor\operatorname{rank}(v)/2\rfloor\bigr)
+  \quad\text{in}\quad
+  [0,40320)\times[0,2520).
+\]
+This gives a bijection with $C=101\,606\,400$ boards per block.
+A physical row of the bitmap has 2,560 bits. The final 40 padding bits
+are excluded from all set operations.
+
+Fix a representative key $K$ and a direction $e$. Move once and take
+the resulting key to its representative using a fixed $g$ for that key.
+The resulting map is a bijection from the block at $K$ onto its selected
+neighbour block. On the two orderings it acts separately by
+\[
+ (u,v)\longmapsto(L_8uP_8,L_7vP_7).
+\]
+Here the $P$ factors reorder positions and the $L$ factors rename labels.
+All four permutations are fixed once $K,e,g$ are fixed. Tabulating the
+inverse on $8!+7!=45\,360$ inputs suffices. The red lookup takes the
+rank pair and the required sign computed from the neighbour key and blue
+rank. This avoids a separate permutation table of size $C$ per edge.
+
+\section{From a layer computation to a proof}
+
+Let $S_d$ be the boards in $X$ admitting a walk of exactly $d$ moves to
+$\home$. An immediate move and its inverse can pad any solution by two.
+Hence $S_d$ contains precisely the boards of colour $d\bmod 2$ at
+distance at most $d$. In particular the number first reached at $d$
+is $\abs{S_d}-\abs{S_{d-2}}$, taking negative subscripts to mean the
+empty set.
+
+\begin{lemma}\label{lem:bits}
+Start with a single bit for $\home$. For each representative block
+and direction, pull the preceding layer back along the block bijection
+above. Taking the union over the four directions gives exactly the bits
+of $S_d$ in that block.
+\end{lemma}
+\begin{proof}
+The home key is fixed by every symmetry. Suppose the bits for $d-1$
+are correct. A board admits a walk of length $d$ if and only if some
+neighbour admits a walk of length $d-1$. Transforming that neighbour to
+its representative block preserves all walk lengths to $\home$.
+The inverse table puts its bit at the original board. Taking the union
+tests precisely this existential condition. Induction proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:last}
+If $\abs{S_d}=M$ and $\abs{S_{d-1}}<M$, all of $X$ is reachable, the
+maximum distance is $d+1$, and exactly $M-\abs{S_{d-1}}$ boards attain it.
+\end{lemma}
+\begin{proof}
+One colour is completely covered. From any board of the other colour a
+single right move enters the covered colour. Thus every board of $X$
+has a path back to $\home$, and reversibility proves reachability.
+The boards of the second colour missing from $S_{d-1}$ cannot have
+distance $d$ by parity. Each therefore has distance $d+1$.
+\end{proof}
+
+\subsection{Computation and proof of Theorem~\ref{thm:main}}
+
+The enumeration uses lists of occupied indices at small depths. For
+depths 26 onward each individual block uses the shortest of an occupied
+list, a bitmap and a list of missing indices, with ties going to the
+bitmap. A list entry takes four bytes and a bitmap takes 12,902,400
+bytes. When all input blocks are represented by their complements,
+we intersect the four preimages of the missing sets. This is De Morgan's
+law applied to Lemma~\ref{lem:bits}. Only two consecutive parity layers
+need to be live.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$d$ & Boards at distance $d$ & Boards of parity $d$ missing from $S_d$\\
+\midrule
+28 &     66,546,847,650 & 5,149,476,810,953\\
+29 &    154,873,569,420 & 5,041,242,600,840\\
+30 &    354,112,313,349 & 4,795,364,497,604\\
+31 &    777,865,239,372 & 4,263,377,361,468\\
+32 &  1,560,924,725,053 & 3,234,439,772,551\\
+33 &  2,571,321,726,932 & 1,692,055,634,536\\
+34 &  2,863,316,022,077 &   371,123,750,474\\
+35 &  1,681,335,568,596 &    10,720,065,940\\
+36 &    371,120,887,928 &         2,862,546\\
+37 &     10,720,065,900 &                40\\
+38 &          2,862,546 &                 0\\
+39 &                 40 &                 0\\
+\bottomrule
+\end{tabular}
+\caption{The last distances, counting labelled boards at absolute coordinates.
+The row at 39 follows from the two preceding rows.}
+\label{tab:tail}
+\end{table}
+
+\begin{proof}
+The programs \texttt{sparse.cpp} and \texttt{layers.cpp} evaluate
+Lemma~\ref{lem:bits} from zero through 38. Summing each block population
+with the key multiplicity above gives Table~\ref{tab:tail}.
+In particular, $\abs{S_{37}}=5\,230\,697\,471\,960=M-40$ and
+$\abs{S_{38}}=M$. Lemma~\ref{lem:last} gives both claims.
+Section~\ref{sec:lower} independently supplies the matching lower bound.
+\end{proof}
+
+The uniform mean distance is about 33.18346 and the median is 33.
+Only one board in
+$261\,534\,873\,600$ has distance 39. Even 100 million independent
+uniform draws would have probability at most $0.000383$ of including
+one, by the union bound. Earlier samples were correlated.
+
+\section{Independent checks and scope}
+
+The move tables were checked against moving individual absolute squares,
+then subtracting the new grip position. There are 54,520 directed block
+edges. Checking the two factors separately on all their inputs takes
+$54\,520\cdot(40\,320+5\,040)=2\,473\,027\,200$ comparisons.
+The factorization makes this sufficient for the product. Eight additional
+tests compare packed unions with pointwise images at both representation
+thresholds, half occupancy and the two extremes. The distance counts at
+all depths through 28 agree with \citet{lower}.
+
+For a separate check of the final two transitions, the Python verifier
+reconstructs all $2\,862\,546$ missing even boards at depth 36 in
+absolute coordinates. To find every possible missing odd board, move
+left from each of them. This list contains every candidate since its
+right neighbour must be missing. Test all four neighbours literally.
+Exactly 40 candidates survive. Repeating the procedure produces none.
+The verifier agrees with the saved complements at 37 and 38 and checks
+a complete solution for each of the 40 boards.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Representative in reading order & Orbit size & Middle edges & Shortest strings\\
+\midrule
+\texttt{DGEAPONMLKIJHCFB} & 8 & 180 & 26,216\\
+\texttt{GPINCBMDOHEFKJAL} & 4 & 204 & 20,152\\
+\texttt{GPMNCLAJOHEFKDIB} & 4 & 292 & 22,016\\
+\texttt{JCKAHONEIBDLPGFM} & 4 & 220 & 22,720\\
+\texttt{KLIJFGHEDBCANOPM} & 4 & 204 & 13,808\\
+\texttt{KNEPOLIJCFMHGDAB} & 4 & 204 & 15,464\\
+\texttt{LKJIHMFOBACDPENG} & 4 & 186 & 18,072\\
+\texttt{MLOJCPINGHEFKBAD} & 4 & 244 & 22,336\\
+\texttt{OPGNELIJMFKHCDAB} & 4 & 240 & 31,096\\
+\bottomrule
+\end{tabular}
+\caption{All extremal classes under the eight square symmetries. The two
+rightmost columns give counts for one board in the class.}
+\label{tab:extreme}
+\end{table}
+
+For each representative in Table~\ref{tab:extreme}, the independent
+absolute-board search of Section~\ref{sec:lower} also found disjoint
+radius-19 balls. The coordinate symmetries permute the four directions,
+so shortest-string counts are constant within each orbit. Inversion
+of a word replaces $(a,p)$ by $(-a,p^{-1})$ because the grip offsets
+add and the relative permutations compose. For all nine representatives
+this image already belongs to the same square-symmetry orbit.
+
+\subsection{Reproduction and limits}
+
+The main run used a 28-thread setting on an Intel Core i9-13900HX.
+The recorded stage times sum to about 30 minutes. The two padded bitmap
+layers together use at most 175,859,712,000 bytes on disk. We also kept a
+roughly 3.3 GB depth-25 restart file. The accompanying code gives the
+commands, block indices, final complements and complete distance table.
+Each index records block offsets, counts and checksums. Early bitmaps
+can be regenerated by a full rerun. The compact receipts alone do not
+certify the intermediate searches.
+
+In Lean 4.8, \texttt{NRG.lower39} proves the optimality of $w$ without
+external input. Lean verifies run reduction and exhaustiveness, then
+evaluates the two searches with \texttt{native\_decide}. This trusts the
+Lean evaluator through \texttt{Lean.ofReduceBool}. The formal development
+also checks the move rules, centering, mirror symmetries and layer recurrence.
+
+Let $H$ be the supplied list of $2\,862\,546$ records. Lean checks
+that from each record some two moves lead outside $H$.
+The theorem \texttt{NRG.exact\_from\_36} derives the maximum of 39 from
+one premise. Every reachable even board lacking a 36-step solution must
+be in $H$. Indeed a board in $H$ can then leave $H$ in two moves and
+finish in 36. This premise, the sign and packing arguments, and the
+numerical distribution still rely on the external proof. The Lean
+verification of the upper bound is partial.
+
+\begin{thebibliography}{3}
+\bibitem[Rokicki(2021a)]{ordinary}
+Tomasz Rokicki.
+Loopover god's number upper bounds.
+\emph{SpeedSolving}, \href{https://www.speedsolving.com/threads/loopover-gods-number-upper-bounds-4\%C3\%974-asymptotics-etc.75180/post-1444389}{post \#15}, June 12, 2021a.
+\bibitem[Rokicki(2021b)]{lower}
+Tomasz Rokicki.
+Loopover NRG god's number upper and lower bounds.
+\emph{SpeedSolving}, \post{1444663}{8} and \post{1447219}{17},
+June 14 and July 14, 2021b.
+\bibitem[xyzzy(2023)]{upper}
+xyzzy.
+Loopover NRG god's number upper and lower bounds.
+\emph{SpeedSolving}, \post{1447150}{14} and \post{1536486}{20},
+July 13, 2021 and May 4, 2023.
+\end{thebibliography}
+
+\noindent{\small\textit{Provenance and reuse.}
+The algorithms, code, verification and text were developed with OpenAI
+Codex. Original text and tables are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Original source code is available under the MIT License.}
+\end{document}

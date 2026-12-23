@@ -1,0 +1,11 @@
+parity 0 blocks 6872 weighted 51480 denseBytes 88665292800
+parity 1 blocks 6758 weighted 51480 denseBytes 87194419200
+PASS branch 0 kind 1 count 0
+PASS branch 1 kind 1 count 3225599
+PASS branch 2 kind 2 count 3225600
+PASS branch 3 kind 2 count 50803200
+PASS branch 4 kind 2 count 50803201
+PASS branch 5 kind 2 count 98380800
+PASS branch 6 kind 3 count 98380801
+PASS branch 7 kind 3 count 101606400
+PASS 8 full-size block union tests in 8.52227 seconds

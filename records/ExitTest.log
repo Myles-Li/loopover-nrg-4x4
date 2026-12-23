@@ -1,0 +1,2 @@
+'NRG.twoSteps' depends on axioms: [propext, Lean.ofReduceBool]
+'NRG.full39' depends on axioms: [propext, Classical.choice, Quot.sound, Lean.ofReduceBool]

@@ -1,0 +1,75 @@
+parity 0 blocks 6872 weighted 51480 denseBytes 88665292800
+parity 1 blocks 6758 weighted 51480 denseBytes 87194419200
+edge checks 4050 seconds 0.101682
+start 29 previous 81220661047 older 34581301740
+progress 29 blocks 1000 bytes 12902400000 sec 18.6333
+progress 29 blocks 2000 bytes 25804800000 sec 38.3947
+progress 29 blocks 3000 bytes 38707200000 sec 58.2719
+progress 29 blocks 4000 bytes 51609600000 sec 78.1422
+progress 29 blocks 5000 bytes 64512000000 sec 98.4251
+progress 29 blocks 6000 bytes 77414400000 sec 117.442
+depth 29 layer 154873569420 cumulative 189454871160 missing 5041242600840 storedBytes 87194419200 sec 132.547 elapsed 132.689
+progress 30 blocks 1000 bytes 12902400000 sec 41.8782
+progress 30 blocks 2000 bytes 25804800000 sec 80.8167
+progress 30 blocks 3000 bytes 38707200000 sec 117.079
+progress 30 blocks 4000 bytes 51609600000 sec 150.429
+progress 30 blocks 5000 bytes 64512000000 sec 183.875
+progress 30 blocks 6000 bytes 77414400000 sec 217.137
+depth 30 layer 354112313349 cumulative 435332974396 missing 4795364497604 storedBytes 88665292800 sec 250.263 elapsed 382.952
+progress 31 blocks 1000 bytes 12902400000 sec 36.7062
+progress 31 blocks 2000 bytes 25804800000 sec 72.2023
+progress 31 blocks 3000 bytes 38707200000 sec 108.304
+progress 31 blocks 4000 bytes 51609600000 sec 142.779
+progress 31 blocks 5000 bytes 64512000000 sec 176.42
+progress 31 blocks 6000 bytes 77414400000 sec 209.936
+depth 31 layer 777865239372 cumulative 967320110532 missing 4263377361468 storedBytes 87194419200 sec 236.632 elapsed 619.584
+progress 32 blocks 1000 bytes 12902400000 sec 44.0286
+progress 32 blocks 2000 bytes 25804800000 sec 86.4014
+progress 32 blocks 3000 bytes 38707200000 sec 124.122
+progress 32 blocks 4000 bytes 51609600000 sec 156.493
+progress 32 blocks 5000 bytes 64512000000 sec 191.759
+progress 32 blocks 6000 bytes 77414400000 sec 227.658
+depth 32 layer 1560924725053 cumulative 1996257699449 missing 3234439772551 storedBytes 88665292800 sec 262.778 elapsed 882.363
+progress 33 blocks 1000 bytes 12902400000 sec 39.8989
+progress 33 blocks 2000 bytes 25804800000 sec 81.7824
+progress 33 blocks 3000 bytes 38707200000 sec 122.122
+progress 33 blocks 4000 bytes 51609600000 sec 161.136
+progress 33 blocks 5000 bytes 64512000000 sec 202.149
+progress 33 blocks 6000 bytes 77414400000 sec 241.601
+depth 33 layer 2571321726932 cumulative 3538641837464 missing 1692055634536 storedBytes 87194419200 sec 273.952 elapsed 1156.31
+progress 34 blocks 1000 bytes 12902400000 sec 42.3709
+progress 34 blocks 2000 bytes 25804800000 sec 87.7996
+progress 34 blocks 3000 bytes 38707200000 sec 127.654
+progress 34 blocks 4000 bytes 51609600000 sec 163.648
+progress 34 blocks 5000 bytes 64512000000 sec 200.879
+progress 34 blocks 6000 bytes 77414400000 sec 238.548
+depth 34 layer 2863316022077 cumulative 4859573721526 missing 371123750474 storedBytes 88665292800 sec 275.403 elapsed 1431.72
+progress 35 blocks 1000 bytes 836855504 sec 32.8902
+progress 35 blocks 2000 bytes 1679317116 sec 62.4562
+progress 35 blocks 3000 bytes 2504529780 sec 90.0387
+progress 35 blocks 4000 bytes 3359744116 sec 117.614
+progress 35 blocks 5000 bytes 4209165068 sec 146.076
+progress 35 blocks 6000 bytes 5018916920 sec 172.737
+depth 35 layer 1681335568596 cumulative 5219977406060 missing 10720065940 storedBytes 5629819128 sec 194.514 elapsed 1626.23
+progress 36 blocks 1000 bytes 222588 sec 6.5927
+progress 36 blocks 2000 bytes 449368 sec 9.97233
+progress 36 blocks 3000 bytes 674468 sec 13.5211
+progress 36 blocks 4000 bytes 912860 sec 16.7919
+progress 36 blocks 5000 bytes 1134392 sec 19.969
+progress 36 blocks 6000 bytes 1340724 sec 23.0228
+depth 36 layer 371120887928 cumulative 5230694609454 missing 2862546 storedBytes 1535240 sec 25.8848 elapsed 1652.12
+progress 37 blocks 1000 bytes 8 sec 0.862364
+progress 37 blocks 2000 bytes 8 sec 0.897961
+progress 37 blocks 3000 bytes 8 sec 0.934071
+progress 37 blocks 4000 bytes 24 sec 0.969917
+progress 37 blocks 5000 bytes 28 sec 1.00499
+progress 37 blocks 6000 bytes 36 sec 1.03982
+depth 37 layer 10720065900 cumulative 5230697471960 missing 40 storedBytes 36 sec 1.13534 elapsed 1653.25
+progress 38 blocks 1000 bytes 0 sec 0.0356474
+progress 38 blocks 2000 bytes 0 sec 0.0359957
+progress 38 blocks 3000 bytes 0 sec 0.0367523
+progress 38 blocks 4000 bytes 0 sec 0.0376332
+progress 38 blocks 5000 bytes 0 sec 0.0385271
+progress 38 blocks 6000 bytes 0 sec 0.0395598
+depth 38 layer 2862546 cumulative 5230697472000 missing 0 storedBytes 0 sec 0.104456 elapsed 1653.36
+first full parity 38 proposed diameter 39 far count 40

@@ -1,0 +1,3 @@
+'NRG.lower39' depends on axioms: [propext, Classical.choice, Quot.sound, Lean.ofReduceBool]
+'NRG.necessary' depends on axioms: [propext, Classical.choice, Quot.sound, Lean.ofReduceBool]
+'NRG.exact_if_full' depends on axioms: [propext, Classical.choice, Quot.sound, Lean.ofReduceBool]

@@ -1,0 +1,9 @@
+/work/
+/nrg-work/
+__pycache__/
+*.olean
+*.obj
+*.exe
+*.work
+early25.bin
+/manuscript/jmlr2e.sty

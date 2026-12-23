@@ -1,0 +1,29 @@
+parity 0 blocks 6872 weighted 51480 denseBytes 88665292800
+parity 1 blocks 6758 weighted 51480 denseBytes 87194419200
+edge checks 5400 seconds 0.113064
+depth 1 layer 4 cumulative 4 stored 1 blocks 1 seconds 0.0029313 elapsed 0.116223
+depth 2 layer 10 cumulative 11 stored 3 blocks 3 seconds 0.0028184 elapsed 0.119104
+depth 3 layer 24 cumulative 28 stored 5 blocks 5 seconds 0.0030487 elapsed 0.122231
+depth 4 layer 58 cumulative 69 stored 13 blocks 12 seconds 0.0022488 elapsed 0.124576
+depth 5 layer 140 cumulative 168 stored 24 blocks 23 seconds 0.0023843 elapsed 0.127052
+depth 6 layer 338 cumulative 407 stored 62 blocks 55 seconds 0.0037183 elapsed 0.130861
+depth 7 layer 816 cumulative 984 stored 134 blocks 119 seconds 0.005467 elapsed 0.136388
+depth 8 layer 1970 cumulative 2377 stored 330 blocks 277 seconds 0.0109898 elapsed 0.147431
+depth 9 layer 4756 cumulative 5740 stored 761 blocks 620 seconds 0.0212821 elapsed 0.168769
+depth 10 layer 11442 cumulative 13819 stored 1876 blocks 1350 seconds 0.0458613 elapsed 0.21471
+depth 11 layer 27456 cumulative 33196 stored 4396 blocks 2622 seconds 0.0957446 elapsed 0.310553
+depth 12 layer 65794 cumulative 79613 stored 10796 blocks 4504 seconds 0.187729 elapsed 0.498451
+depth 13 layer 157460 cumulative 190656 stored 25211 blocks 6083 seconds 0.309588 elapsed 0.808489
+depth 14 layer 376386 cumulative 455999 stored 61045 blocks 6790 seconds 0.417726 elapsed 1.22657
+depth 15 layer 898656 cumulative 1089312 stored 143559 blocks 6756 seconds 0.461576 elapsed 1.689
+depth 16 layer 2143082 cumulative 2599081 stored 349027 blocks 6872 seconds 0.483532 elapsed 2.17366
+depth 17 layer 5105212 cumulative 6194524 stored 814856 blocks 6758 seconds 0.473082 elapsed 2.64761
+depth 18 layer 12148726 cumulative 14747807 stored 1968581 blocks 6872 seconds 0.486594 elapsed 3.1359
+depth 19 layer 28879492 cumulative 35074016 stored 4606959 blocks 6758 seconds 0.50398 elapsed 3.64284
+depth 20 layer 68575793 cumulative 83323600 stored 11143023 blocks 6872 seconds 0.540044 elapsed 4.18734
+depth 21 layer 162684696 cumulative 197758712 stored 25972108 blocks 6758 seconds 0.610692 elapsed 4.8073
+depth 22 layer 385572016 cumulative 468895616 stored 62566655 blocks 6872 seconds 0.877533 elapsed 5.70578
+depth 23 layer 912994164 cumulative 1110752876 stored 145836770 blocks 6758 seconds 1.52754 elapsed 7.30508
+depth 24 layer 2159806867 cumulative 2628702483 stored 351161727 blocks 6872 seconds 11.1873 elapsed 18.6446
+depth 25 layer 5103944964 cumulative 6214697840 stored 815930944 blocks 6758 seconds 14.5103 elapsed 33.3139
+checkpoint early25.bin elapsed 35.3059

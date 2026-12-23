@@ -1,0 +1,5 @@
+half 18 target ba987c5e1023f4d6
+start 123456789abcdef words 15994427 distinct 14747807 sum64 a9f7b887c708e589 xor 8282f0d80a02705
+start ba987c5e1023f4d6 words 38613964 distinct 35074016 sum64 d406c755016946bf xor 12317a459088facd
+prefix cd5439271e6af0b8 suffix cd2439671e0a8f5b remaining 2
+intersection 0 time_seconds 10.6402
